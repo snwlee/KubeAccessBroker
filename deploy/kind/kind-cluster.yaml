@@ -1,0 +1,22 @@
+kind: Cluster
+apiVersion: kind.x-k8s.io/v1alpha4
+name: kube-access-broker
+nodes:
+  - role: control-plane
+    kubeadmConfigPatches:
+      - |
+        kind: ClusterConfiguration
+        apiServer:
+          extraArgs:
+            audit-policy-file: /etc/kubernetes/audit/policy.yaml
+            audit-webhook-config-file: /etc/kubernetes/audit/webhook.yaml
+            audit-webhook-mode: batch
+          extraVolumes:
+            - name: audit
+              hostPath: /etc/kubernetes/audit
+              mountPath: /etc/kubernetes/audit
+              readOnly: true
+    extraMounts:
+      # the broker runs on the host; the apiserver posts audit events to it
+      - hostPath: ./deploy/kind/audit
+        containerPath: /etc/kubernetes/audit

@@ -1,0 +1,11 @@
+apiVersion: audit.k8s.io/v1
+kind: Policy
+rules:
+  # record metadata (who/what/verb/decision) for core resource access
+  - level: Metadata
+    verbs: ["get", "list", "watch", "create", "update", "patch", "delete"]
+    resources:
+      - group: ""
+        resources: ["pods", "services", "configmaps", "secrets"]
+  # drop everything else to keep the stream focused
+  - level: None

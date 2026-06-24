@@ -1,0 +1,22 @@
+server:
+  port: 8000
+
+spring:
+  application:
+    name: kube-access-broker
+  datasource:
+    url: ${DATABASE_URL:jdbc:postgresql://localhost:5432/broker}
+    username: ${DB_USER:broker}
+    password: ${DB_PASSWORD:broker}
+  jpa:
+    hibernate:
+      ddl-auto: update
+    open-in-view: false
+
+broker:
+  # default TTL for issued access grants / tokens (seconds)
+  default-ttl-seconds: 900
+  # how often the reconciler revokes expired grants (milliseconds)
+  reconcile-interval-ms: 60000
+  # ClusterRoles that grants may bind to (must exist in the cluster)
+  allowed-roles: viewer,editor

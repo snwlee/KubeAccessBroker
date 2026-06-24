@@ -1,0 +1,14 @@
+# Tells the apiserver where to POST audit events. The broker runs on the host,
+# reachable from the kind node via host.docker.internal. See docs/demo-guide.md
+# for the networking note (and the in-cluster alternative).
+apiVersion: v1
+kind: Config
+clusters:
+  - name: broker
+    cluster:
+      server: http://host.docker.internal:8000/audit/webhook
+contexts:
+  - name: broker
+    context:
+      cluster: broker
+current-context: broker
